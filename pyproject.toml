@@ -27,3 +27,21 @@ packages = ["variform"]
 
 [project.scripts]
 variform = "variform.cli:main"
+
+[dependency-groups]
+lint = ["ruff", "ty>=1.1,<2"]
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"test*/*" = ["F401"]
+
+[tool.ty.src]
+include = ["variform"]
+
+[tool.ty.rules]
+unused-ignore-comment = "error"
+unused-type-ignore-comment = "error"

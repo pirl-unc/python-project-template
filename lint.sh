@@ -1,15 +1,10 @@
-#!/bin/bash
-set -o errexit
+#!/usr/bin/env bash
+set -euo pipefail
 
+PYTHON_BIN="${PYTHON:-python}"
+PYTHON_EXE="$("${PYTHON_BIN}" -c 'import sys; print(sys.executable)')"
 
-# disabling several categories of errors due to false positives in pylint,
-# see these issues:
-# - https://bitbucket.org/logilab/pylint/issues/701/false-positives-with-not-an-iterable-and
-# - https://bitbucket.org/logilab/pylint/issues/58
+"${PYTHON_BIN}" -m ruff check variform/ tests/
+"${PYTHON_BIN}" -m ty check --python "${PYTHON_EXE}" --error-on-warning
 
-find variform/ -name '*.py' \
-  | xargs pylint \
-  --errors-only \
-  --disable=unsubscriptable-object,not-an-iterable,no-member,invalid-unary-operand-type
-
-echo 'Passes pylint check'
+echo 'Passes ruff and ty checks'
