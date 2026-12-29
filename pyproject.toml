@@ -1,46 +1,35 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "variform"
-requires-python = ">=3.7"
-authors = [ {name="Alex Rubinsteyn", email="alex.rubinsteyn@unc.edu" } ]
-description = "Variant isoform identification from long-read RNA sequencing"
-classifiers = [
-    "Programming Language :: Python :: Implementation :: CPython",
-    'Environment :: Console',
-    'Operating System :: OS Independent',
-    'Intended Audience :: Science/Research',
-    'License :: OSI Approved :: Apache Software License',
-    'Topic :: Scientific/Engineering :: Bio-Informatics',
-]
+name = "example-package"
+description = "A minimal Python library and command-line example"
+requires-python = ">=3.11"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 dynamic = ["version", "dependencies"]
 
 [tool.setuptools.dynamic]
-version = {attr = "variform.version.__version__"}
+version = {attr = "example_package.version.__version__"}
 dependencies = {file = ["requirements.txt"]}
 
 [tool.setuptools]
-packages = ["variform"]
-
-[project.urls]
-"Homepage" = "https://github.com/pirl-unc/variform"
-"Bug Tracker" = "https://github.com/pirl-unc/variform"
+packages = ["example_package"]
 
 [project.scripts]
-variform = "variform.cli:main"
+example-package = "example_package.cli:main"
 
-[dependency-groups]
-lint = ["ruff", "ty>=1.1,<2"]
+[project.optional-dependencies]
+dev = ["build", "pytest", "pytest-cov", "ruff", "twine", "ty>=1.1,<2"]
 
-[tool.ruff.lint]
-select = ["E", "F"]
-ignore = ["E501"]
-
-[tool.ruff.lint.per-file-ignores]
-"__init__.py" = ["F401"]
-"test*/*" = ["F401"]
+[tool.ruff]
+line-length = 100
+target-version = "py311"
 
 [tool.ty.src]
-include = ["variform"]
+include = ["example_package"]
 
 [tool.ty.rules]
 unused-ignore-comment = "error"
